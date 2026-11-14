@@ -3,645 +3,499 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>فريد - تحميل وتثبيت أداة فريد</title>
-
+<title>فريد — تحميل وتثبيت أداة فريد</title>
+<meta name="description" content="حمّل أداة فريد للكمبيوتر (Chrome وEdge) أو للموبايل (Kiwi)، مع شرح التثبيت خطوة بخطوة بالصور.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* =========================================================
+   أرقام الإصدارات — غيّرها من هنا فقط وهتتغير في الختمين
+   ========================================================= */
+window.FREID_VERSIONS = {
+  trial: "v177_40",  // أحدث إصدار تجريبي
+  paid:  "v177_43"   // أحدث إصدار للنسخة المدفوعة
+};
+</script>
 <style>
-*{
-    box-sizing:border-box;
+:root{
+  --ink:#1B1A47;
+  --ink-soft:#52557A;
+  --teal:#4F46E5;      /* بنفسجي الشعار */
+  --teal-deep:#3F37C9;
+  --cyan:#22C3EE;      /* سماوي الشعار */
+  --green:#34D399;
+  --paper:#F6F7FB;
+  --saffron:#F5B800;
+  --line:#E2E4F0;
+  --white:#FFFFFF;
+  --radius-lg:22px;
+  --radius-sm:12px;
 }
-
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{
-    margin:0;
-    font-family:"Cairo",Tahoma,Arial,sans-serif;
-    color:#172554;
-    background:
-        radial-gradient(circle at 10% 10%,rgba(45,212,191,.75),transparent 28%),
-        radial-gradient(circle at 90% 25%,rgba(168,85,247,.65),transparent 30%),
-        radial-gradient(circle at 40% 90%,rgba(59,130,246,.45),transparent 35%),
-        linear-gradient(135deg,#e7fbff,#f6f3ff 55%,#fce7ff);
-    min-height:100vh;
+  margin:0;
+  font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  color:var(--ink);
+  background:var(--paper);
 }
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
 
-.page{
-    width:min(1400px,94%);
-    margin:auto;
-    padding:35px 0 0;
+/* ========== الواجهة العلوية ========== */
+.top{
+  position:relative;margin-top:22px;border-radius:var(--radius-lg);overflow:hidden;
+  color:#E8E9FF;
+  background:
+    radial-gradient(120% 140% at 100% 0%,#2E2A8C 0%,transparent 55%),
+    radial-gradient(90% 120% at 0% 100%,#0E5E7A 0%,transparent 60%),
+    #1B1A47;
 }
-
-/* HEADER */
-
-.hero{
-    text-align:center;
-    padding:20px;
+.top::before{ /* زخرفة هندسية خفيفة */
+  content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
 }
-
-.logo{
-    font-size:84px;
-    font-weight:900;
-    line-height:1;
-    background:linear-gradient(135deg,#07838d,#00a6a6,#087f8c);
-    -webkit-background-clip:text;
-    color:transparent;
-    text-shadow:0 8px 25px rgba(0,130,150,.12);
+.top-inner{position:relative;padding:30px 36px 26px}
+.top-head{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.identity{display:flex;align-items:center;gap:18px}
+.identity img{width:78px;height:78px;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.brand-name{
+  margin:0;font-family:"Aref Ruqaa",serif;font-weight:700;
+  font-size:clamp(60px,8vw,92px);line-height:1.05;
+  background:linear-gradient(100deg,#7DE3F8 0%,#C7C3FF 55%,#FFD66B 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));
+  padding-bottom:6px;
 }
+.lede{margin:2px 0 0;font-family:"Readex Pro",sans-serif;font-size:clamp(18px,2.1vw,22px);font-weight:600;color:#fff}
 
-.slogan{
-    font-size:30px;
-    font-weight:800;
-    margin:15px 0 18px;
+/* الختمان */
+.stamps{display:flex;gap:16px}
+.stamp{
+  --c:var(--cyan);
+  width:128px;height:128px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;color:var(--c);
+  border:3px solid var(--c);
+  box-shadow:inset 0 0 0 5px #1B1A47,inset 0 0 0 7px var(--c);
+  background:rgba(255,255,255,.04);
+  font-family:"Readex Pro",sans-serif;
+  transform:rotate(-10deg);
+  animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .3s both;
 }
+.stamp.paid{--c:var(--saffron);transform:rotate(8deg);animation-delay:.55s}
+.stamp small{display:block;font-size:11.5px;font-weight:600;line-height:1.3;max-width:88px;margin-inline:auto}
+.stamp b{display:block;font-size:21px;line-height:1.2;direction:ltr;margin-top:2px}
+@keyframes stamp{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
 
-.version{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    background:linear-gradient(135deg,#006b70,#078c91);
-    color:#fff;
-    border-radius:50px;
-    padding:9px 25px;
-    font-weight:800;
-    box-shadow:0 7px 20px rgba(0,100,120,.22);
+/* مميزات الأداة */
+.features{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.feat h2{margin:0 0 8px;font-family:"Readex Pro",sans-serif;font-size:16px;font-weight:700;color:#7DE3F8;display:flex;align-items:center;gap:8px}
+.feat ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.feat li{font-size:14px;line-height:1.5;padding:4px 10px;border-radius:999px;background:rgba(125,227,248,.09);color:#CFF3FB;border:1px solid rgba(125,227,248,.18)}
+.feat.teachers h2{color:#FFD66B}.feat.teachers li{background:rgba(255,214,107,.08);color:#FFF0C2;border-color:rgba(255,214,107,.2)}
+.feat.students h2{color:#C7C3FF}.feat.students li{background:rgba(199,195,255,.09);color:#E4E2FF;border-color:rgba(199,195,255,.2)}
+
+/* ========== التحميل ========== */
+.section-title{
+  font-family:"Readex Pro",sans-serif;font-weight:700;
+  font-size:clamp(28px,3.4vw,38px);line-height:1.3;margin:64px 0 6px;
 }
+.section-lede{color:var(--ink-soft);margin:0 0 26px;max-width:60ch}
 
-.version strong{
-    color:#fde047;
+.downloads{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.dl{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:30px 30px 26px;display:flex;flex-direction:column;
 }
-
-/* CARDS */
-
-.download-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:25px;
-    margin:28px 0 35px;
-}
-
-.card{
-    position:relative;
-    background:rgba(255,255,255,.88);
-    backdrop-filter:blur(15px);
-    border-radius:23px;
-    padding:28px 25px 22px;
-    text-align:center;
-    box-shadow:
-        0 12px 35px rgba(32,50,100,.12),
-        inset 0 0 0 1px rgba(255,255,255,.7);
-    transition:.25s;
-}
-
-.card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 17px 45px rgba(40,60,140,.18);
-}
-
-.card.edge{border:2px solid #22c55e;}
-.card.chrome{border:2px solid #3b82f6;}
-.card.kiwi{border:2px solid #a855f7;}
-
-.badge{
-    position:absolute;
-    top:-15px;
-    right:18px;
-    padding:6px 18px;
-    border-radius:8px;
-    color:#fff;
-    font-size:14px;
-    font-weight:800;
-}
-
-.edge .badge{background:#16a34a;}
-.chrome .badge{background:#2563eb;}
-.kiwi .badge{background:#9333ea;}
-
-.icon{
-    width:78px;
-    height:78px;
-    margin:8px auto 15px;
-    border-radius:24px;
-    display:grid;
-    place-items:center;
-    font-size:42px;
-}
-
-.edge .icon{background:#dcfce7;}
-.chrome .icon{background:#dbeafe;}
-.kiwi .icon{background:#f3e8ff;}
-
-.card h2{
-    font-size:21px;
-    margin:5px 0 10px;
-    font-weight:900;
-}
-
-.edge h2{color:#15803d;}
-.chrome h2{color:#1d4ed8;}
-.kiwi h2{color:#7e22ce;}
-
-.card p{
-    min-height:58px;
-    color:#475569;
-    font-size:15px;
-    font-weight:600;
-    line-height:1.8;
-}
-
+.dl.primary{background:var(--ink);color:#E8E9FF;border-color:var(--ink)}
+.dl-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.dl-icon{width:52px;height:52px;flex:none}
+.dl h3{margin:0;font-size:24px;font-weight:700;line-height:1.35}
+.dl .for{display:block;font-size:15px;font-weight:500;opacity:.75}
+.dl p{margin:10px 0 0;opacity:.85}
+.browsers{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+.browsers li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;font-size:15px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.dl:not(.primary) .browsers li{background:#F1F2FA;border-color:var(--line)}
+.browsers svg{width:20px;height:20px}
+.actions{margin-top:auto;padding-top:24px;display:grid;gap:10px}
 .btn{
-    display:block;
-    margin-top:18px;
-    padding:14px 15px;
-    border-radius:13px;
-    color:#fff;
-    text-decoration:none;
-    font-size:18px;
-    font-weight:900;
-    transition:.2s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:56px;padding:12px 20px;border-radius:var(--radius-sm);
+  font-size:18px;font-weight:700;text-decoration:none;
+  transition:transform .15s ease,background-color .15s ease;
 }
+.btn:active{transform:translateY(1px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-saffron{background:var(--saffron);color:var(--ink)}
+.btn-saffron:hover{background:#FFC72C}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-deep)}
+.btn-ghost{background:transparent;color:var(--teal);border:2px solid var(--teal);min-height:50px;font-size:16px}
+.btn-ghost:hover{background:#EEEDFD}
+.hint{font-size:14px;color:var(--ink-soft);margin:2px 0 0;text-align:center}
 
-.btn:hover{
-    filter:brightness(1.08);
-    transform:scale(1.015);
+/* ========== الشرح ========== */
+.tabs{display:flex;gap:6px;padding:6px;background:#E7E8F4;border-radius:16px;width:fit-content;max-width:100%;overflow-x:auto}
+.tab{
+  appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;
+  display:flex;align-items:center;gap:10px;padding:10px 20px;border-radius:12px;
+  background:transparent;color:var(--ink-soft);white-space:nowrap;
 }
-
-.edge .btn{
-    background:linear-gradient(135deg,#20b334,#16a34a);
-}
-
-.chrome .btn{
-    background:linear-gradient(135deg,#1680ff,#135bd7);
-}
-
-.kiwi .btn{
-    background:linear-gradient(135deg,#9d22ec,#6d28d9);
-}
-
-.btn.btn-outline{
-    margin-top:10px;
-    padding:11px 15px;
-    font-size:16px;
-    background:#fff !important;
-    color:#7e22ce;
-    border:2px solid #c084fc;
-}
-
-.btn.btn-outline:hover{
-    background:#faf5ff !important;
-}
-
-.kiwi-note{
-    display:block;
-    margin-top:8px;
-    font-size:13px;
-    font-weight:700;
-    color:#64748b;
-}
-
-/* INSTALL */
-
-.install-title{
-    text-align:center;
-    font-size:30px;
-    font-weight:900;
-    margin:15px 0 22px;
-}
-
-.install-title span{
-    color:#9333ea;
-}
-
-.steps{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-    margin-bottom:35px;
-}
-
+.tab svg{width:22px;height:22px}
+.tab[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:0 2px 8px rgba(20,33,61,.12)}
+.panel{margin-top:26px}
+.panel[hidden]{display:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:step}
 .step{
-    position:relative;
-    border-radius:18px;
-    padding:22px;
-    background:rgba(255,255,255,.76);
-    box-shadow:0 7px 22px rgba(40,60,110,.09);
-    line-height:1.9;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;
+  counter-increment:step;
 }
-
-.step-number{
-    position:absolute;
-    top:12px;
-    left:14px;
-    width:36px;
-    height:36px;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-    color:#fff;
-    font-weight:900;
+.step-text{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-content:center}
+.step-text::before{
+  content:counter(step);grid-row:span 2;
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Readex Pro",sans-serif;font-size:22px;font-weight:700;
+  color:var(--teal);border:2px solid var(--teal);
 }
-
-.step.edge-step{
-    border:1px solid #bbf7d0;
+.step h4{margin:0;font-size:20px;line-height:1.5}
+.step p{margin:0;color:var(--ink-soft)}
+.step code,.k{
+  font-family:inherit;font-weight:700;color:var(--ink);background:#FFF4CC;border-radius:6px;padding:0 6px;
+  direction:ltr;unicode-bidi:isolate;display:inline-block;
 }
-.step.edge-step .step-number{
-    background:#16a34a;
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F8FAFA}
+.shot svg{display:block;width:100%;height:auto}
+.shot .phone-svg{max-height:340px;margin-inline:auto}
+
+.notes{
+  margin:22px 0 0;padding:20px 24px;border-radius:var(--radius-lg);
+  background:#FFF8E1;border:1px solid #F5DE8A;
 }
+.notes h4{margin:0 0 6px;font-size:18px}
+.notes ul{margin:0;padding-inline-start:20px}
+.notes li{margin:4px 0}
 
-.step.chrome-step{
-    border:1px solid #bfdbfe;
+/* ========== التذييل ========== */
+footer{margin-top:72px;background:var(--ink);color:#DCE7E6}
+.foot{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:34px 0}
+.foot .brand-mini{font-family:"Aref Ruqaa",serif;font-size:44px;color:#7DE3F8;line-height:1}
+.foot p{margin:6px 0 0;font-size:15px;opacity:.8}
+.wa{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
 }
-.step.chrome-step .step-number{
-    background:#2563eb;
+.wa svg{width:30px;height:30px;flex:none}
+.wa b{display:block;font-size:19px;color:#4ADE80;direction:ltr;text-align:right}
+.wa span{font-size:14px;opacity:.85}
+.wa:hover{background:rgba(255,255,255,.1)}
+
+/* ========== الشاشات الصغيرة ========== */
+@media (max-width:900px){
+  .features{grid-template-columns:1fr}
+  .downloads{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr}
 }
-
-.step.kiwi-step{
-    border:1px solid #e9d5ff;
-}
-.step.kiwi-step .step-number{
-    background:#9333ea;
-}
-
-.step h3{
-    margin:0 0 8px;
-    font-size:17px;
-}
-
-.step p{
-    margin:0;
-    color:#475569;
-    font-size:14px;
-    font-weight:600;
-}
-
-/* FOOTER */
-
-.footer{
-    width:100%;
-    background:linear-gradient(135deg,#101d52,#101744,#172554);
-    color:#fff;
-    padding:26px 6%;
-    margin-top:20px;
-}
-
-.footer-wrap{
-    max-width:1400px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:1.2fr 2fr 1.2fr;
-    gap:30px;
-    align-items:center;
-}
-
-.support{
-    border:1px solid rgba(255,255,255,.18);
-    border-radius:18px;
-    padding:14px 20px;
-}
-
-.support strong{
-    font-size:17px;
-}
-
-.whatsapp{
-    margin-top:6px;
-    color:#25d366;
-    font-size:20px;
-    font-weight:900;
-}
-
-.features{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    text-align:center;
-}
-
-.feature{
-    padding:10px;
-    border-left:1px solid rgba(255,255,255,.13);
-}
-
-.feature:last-child{
-    border-left:0;
-}
-
-.feature .f-icon{
-    font-size:28px;
-}
-
-.feature span{
-    display:block;
-    margin-top:5px;
-    font-size:14px;
-}
-
-.brand{
-    text-align:center;
-}
-
-.brand .mini-logo{
-    font-size:40px;
-    font-weight:900;
-    color:#1eb5ae;
-}
-
-.brand small{
-    display:block;
-    line-height:1.8;
-    color:#dbeafe;
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-    .download-grid,
-    .steps{
-        grid-template-columns:1fr;
-    }
-
-    .footer-wrap{
-        grid-template-columns:1fr;
-        text-align:center;
-    }
-
-    .logo{
-        font-size:64px;
-    }
-
-    .slogan{
-        font-size:23px;
-    }
-
-    .features{
-        margin:5px 0;
-    }
-}
-
-@media(max-width:500px){
-
-    .page{
-        width:92%;
-    }
-
-    .hero{
-        padding:10px 4px;
-    }
-
-    .logo{
-        font-size:55px;
-    }
-
-    .slogan{
-        font-size:20px;
-    }
-
-    .card{
-        padding:25px 17px;
-    }
-
-    .features{
-        grid-template-columns:1fr;
-    }
-
-    .feature{
-        border:0;
-        border-bottom:1px solid rgba(255,255,255,.12);
-    }
+@media (max-width:560px){
+  body{font-size:16px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .tab{justify-content:center;padding:9px 6px}
+  .tab .long{display:none}
+  .top-inner{padding:22px 18px}
+  .identity img{width:60px;height:60px;border-radius:16px}
+  .stamps{width:100%;justify-content:center}
+  .stamp{width:116px;height:116px}
+  .features{gap:16px}
+  .feat li{font-size:13px;padding:3px 9px}
+  .dl{padding:24px 20px}
+  .step{padding:18px}
+  .tab{padding:9px 14px;font-size:16px}
+  .foot{grid-template-columns:1fr}
 }
 </style>
-
 </head>
-
 <body>
 
-<div class="page">
+<main class="wrap">
 
-<section class="hero">
+  <!-- الواجهة العلوية -->
+  <header class="top">
+    <div class="top-inner">
+      <div class="top-head">
+        <div class="identity">
+          <img src="data:image/png;base64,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" alt="شعار فريد">
+          <div>
+            <h1 class="brand-name">فريد</h1>
+            <p class="lede">أداة ذكية تختصر وقت العمل</p>
+          </div>
+        </div>
+        <div class="stamps">
+          <div class="stamp trial" role="img" aria-label="أحدث إصدار تجريبي">
+            <div><small>أحدث إصدار تجريبي</small><b data-version="trial">v177_40</b></div>
+          </div>
+          <div class="stamp paid" role="img" aria-label="أحدث إصدار للنسخة المدفوعة">
+            <div><small>أحدث إصدار للنسخة المدفوعة</small><b data-version="paid">v177_43</b></div>
+          </div>
+        </div>
+      </div>
 
-    <div class="logo">فريد</div>
-
-    <div class="slogan">
-        أداة ذكية تختصر وقت العمل
+      <div class="features">
+        <section class="feat students">
+          <h2>🎓 صفحة بيانات التلاميذ</h2>
+          <ul>
+            <li>إحصاء المدرسة Excel جاهز للطباعة</li>
+            <li>بنين وبنات والمنازل والدمج</li>
+            <li>إحصاء الشعب والتخصصات</li>
+            <li>سحب بيانات الطلاب العادي والعميق</li>
+            <li>سجل 31 و41 قيد الطلاب</li>
+            <li>الطلاب المحولون</li>
+            <li>سجل رصد الدرجات والغياب</li>
+            <li>دفتر 5 سلوك</li>
+            <li>PDF جاهز للطباعة بنفس شكل السجل</li>
+            <li>ترتيب البنين أو البنات أولًا</li>
+            <li>قوائم الفصول PDF وExcel</li>
+            <li>أدوات الحضور والغياب</li>
+            <li>تحليل المصروفات والإعفاءات</li>
+            <li>بحث عن طالب في أي مدرسة</li>
+            <li>إضافة طلاب جدد من Excel</li>
+            <li>تعديل البيانات من Excel</li>
+            <li>ضبط الأسماء والهمزات والمسافات</li>
+            <li>تسجيل التابلت للثانوي</li>
+            <li>قبول ملفات الطلاب الجدد</li>
+          </ul>
+        </section>
+        <section class="feat teachers">
+          <h2>👩‍🏫 صفحة بيانات المعلمين</h2>
+          <ul>
+            <li>بيانات العاملين Excel</li>
+            <li>القوة الأساسية</li>
+            <li>المنتدبون</li>
+            <li>معلمو الحصة</li>
+            <li>جميع العاملين في ملف واحد</li>
+            <li>صحف الأحوال PDF مجمّعة</li>
+            <li>أعداد محدّثة من موقع الوزارة</li>
+          </ul>
+        </section>
+      </div>
     </div>
+  </header>
 
-    <div class="version">
-        ⭐ أحدث إصدار <strong>v177_40</strong>
-    </div>
+  <!-- التحميل -->
+  <h2 class="section-title" id="download">اختر جهازك وحمّل فريد</h2>
+  <p class="section-lede">ملف واحد للكمبيوتر يعمل على Chrome وEdge، وملف للموبايل يعمل على متصفح Kiwi.</p>
 
-</section>
-
-
-<section class="download-grid">
-
-    <!-- EDGE -->
-
-    <div class="card edge">
-
-        <div class="badge">الأفضل للمتصفح</div>
-
-        <div class="icon">🌐</div>
-
-        <h2>تثبيت فريد على Microsoft Edge</h2>
-
-        <p>
-            تثبيت مباشر وسريع من متجر Microsoft Edge الرسمي
-            بدون فك ملفات.
-        </p>
-
-        <a class="btn"
-           href="https://microsoftedge.microsoft.com/addons/detail/freid-student-and-teach/ingpmmcbljijildjebmbokilegnejenl?hl=ar"
-           target="_blank">
-
-            ⬇ تثبيت الآن
-
+  <section class="downloads">
+    <article class="dl primary" aria-labelledby="pc-title">
+      <div class="dl-head">
+        <svg class="dl-icon" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="9" width="42" height="27" rx="4" fill="none" stroke="#22C3EE" stroke-width="3"/><path d="M19 43h14M26 36v7" stroke="#22C3EE" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3 id="pc-title">للكمبيوتر<span class="for">Windows — متصفح Chrome أو Edge</span></h3>
+      </div>
+      <p>نفس الملف يصلح للمتصفحين. حمّله، فك الضغط، ثم اتبع الشرح بالصور تحت.</p>
+      <ul class="browsers">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.5 5.5H12a5.5 5.5 0 0 0-4.8 2.8L3.1 5.2A11 11 0 0 1 12 1z" fill="#EA4335"/><path d="M21.5 6.5A11 11 0 0 1 12.3 23l4.1-7.2a5.5 5.5 0 0 0 .3-6.3z" fill="#FBBC05"/><path d="M12.3 23A11 11 0 0 1 3.1 5.2l4.1 7.1a5.5 5.5 0 0 0 5 3.2 5.5 5.5 0 0 0 4.2-1z" fill="#34A853"/><circle cx="12" cy="12" r="4.2" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>Chrome</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35C1F1"/><stop offset="1" stop-color="#0C59A4"/></linearGradient><linearGradient id="eg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1B9DE2"/><stop offset="1" stop-color="#66EB6E"/></linearGradient></defs><path d="M21.6 15.6c-.4.2-.8.3-1.3.4-3.7.6-7.5-1.9-7.5-5.3 0-1.4 1-2.4 2.3-3C11.4 6.6 6.4 8.8 6.4 13.7c0 4.6 4.8 8.2 9.7 6.6 2.3-.8 4.3-2.4 5.5-4.7z" fill="url(#eg)"/><path d="M10 21.6C4.6 20.4 1.2 15 2.4 9.6 3.7 4.2 9.3.9 14.6 2.3c4.4 1.1 7.2 5.2 7.1 9.3-1.2 1.9-4.6 2.3-6.6 1-1.4-.9-1.6-2.9-.4-4.1-4.6-1.6-9.4 1.9-8.6 6.9.5 2.9 2.5 5.1 3.9 6.2z" fill="url(#eg2)"/></svg>Edge</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-saffron" href="https://github.com/m0hfared013-dev/Freid/releases/latest/download/Freid_PC.zip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          تحميل فريد للكمبيوتر
         </a>
+        <p class="hint" style="color:#B9CAC8">الملف: Freid_PC.zip — <a href="#guide" style="color:#fff">طريقة التثبيت بالصور</a></p>
+      </div>
+    </article>
 
-    </div>
-
-
-    <!-- CHROME -->
-
-    <div class="card chrome">
-
-        <div class="badge">للكمبيوتر</div>
-
-        <div class="icon">🖥️</div>
-
-        <h2>تحميل فريد للكمبيوتر – Chrome</h2>
-
-        <p>
-            ملف مضغوط للتثبيت اليدوي على متصفح
-            Google Chrome.
-        </p>
-
-        <a class="btn"
-           href="https://github.com/m0hfared013-dev/Freid/releases/latest/download/Freid_PC.zip">
-
-            ⬇ تحميل الآن
-
+    <article class="dl" aria-labelledby="mob-title">
+      <div class="dl-head">
+        <svg class="dl-icon" viewBox="0 0 52 52" aria-hidden="true"><rect x="15" y="4" width="22" height="44" rx="5" fill="none" stroke="#4F46E5" stroke-width="3"/><path d="M23 41h6" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3 id="mob-title">للموبايل<span class="for">Android — متصفح Kiwi</span></h3>
+      </div>
+      <p>فريد يعمل على الموبايل من خلال متصفح Kiwi فقط. لو مش موجود عندك، نزّله الأول.</p>
+      <div class="actions">
+        <a class="btn btn-teal" href="https://github.com/m0hfared013-dev/Freid/releases/latest/download/Freid_KIWI.zip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          تحميل فريد للموبايل
         </a>
-
-    </div>
-
-
-    <!-- KIWI -->
-
-    <div class="card kiwi">
-
-        <div class="badge">للموبايل</div>
-
-        <div class="icon">📱</div>
-
-        <h2>تحميل فريد للموبايل – Kiwi</h2>
-
-        <p>
-            نسخة مخصصة للتثبيت على متصفح Kiwi Browser
-            لأجهزة أندرويد.
-        </p>
-
-        <a class="btn"
-           href="https://github.com/m0hfared013-dev/Freid/releases/latest/download/Freid_KIWI.zip">
-
-            ⬇ تحميل الآن
-
+        <a class="btn btn-ghost" href="https://kiwi-browser.en.uptodown.com/android/download" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#7CB342"/><circle cx="12" cy="12" r="5.5" fill="#C5E1A5"/><g fill="#33691E"><circle cx="12" cy="8.6" r=".8"/><circle cx="15" cy="11" r=".8"/><circle cx="14" cy="14.6" r=".8"/><circle cx="10" cy="14.6" r=".8"/><circle cx="9" cy="11" r=".8"/></g></svg>
+          تحميل متصفح Kiwi
         </a>
+      </div>
+    </article>
+  </section>
 
-        <a class="btn btn-outline"
-           href="https://kiwi-browser.en.uptodown.com/android/download"
-           target="_blank"
-           rel="noopener">
+  <!-- الشرح بالصور -->
+  <h2 class="section-title" id="guide">طريقة التثبيت بالصور</h2>
+  <p class="section-lede">اختر المتصفح اللي هتستخدمه، واتبع الخطوات بالترتيب. التثبيت مرة واحدة فقط.</p>
 
-            🥝 تحميل متصفح Kiwi أولًا
+  <div class="tabs" role="tablist" aria-label="اختر المتصفح">
+    <button class="tab" role="tab" id="tab-chrome" aria-controls="p-chrome" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 1a11 11 0 0 1 9.5 5.5H12a5.5 5.5 0 0 0-4.8 2.8L3.1 5.2A11 11 0 0 1 12 1z" fill="#EA4335"/><path d="M21.5 6.5A11 11 0 0 1 12.3 23l4.1-7.2a5.5 5.5 0 0 0 .3-6.3z" fill="#FBBC05"/><path d="M12.3 23A11 11 0 0 1 3.1 5.2l4.1 7.1a5.5 5.5 0 0 0 5 3.2 5.5 5.5 0 0 0 4.2-1z" fill="#34A853"/><circle cx="12" cy="12" r="4.2" fill="#4285F4" stroke="#fff" stroke-width="1.6"/></svg>
+      Chrome
+    </button>
+    <button class="tab" role="tab" id="tab-edge" aria-controls="p-edge" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 15.6c-.4.2-.8.3-1.3.4-3.7.6-7.5-1.9-7.5-5.3 0-1.4 1-2.4 2.3-3C11.4 6.6 6.4 8.8 6.4 13.7c0 4.6 4.8 8.2 9.7 6.6 2.3-.8 4.3-2.4 5.5-4.7z" fill="#0C59A4"/><path d="M10 21.6C4.6 20.4 1.2 15 2.4 9.6 3.7 4.2 9.3.9 14.6 2.3c4.4 1.1 7.2 5.2 7.1 9.3-1.2 1.9-4.6 2.3-6.6 1-1.4-.9-1.6-2.9-.4-4.1-4.6-1.6-9.4 1.9-8.6 6.9.5 2.9 2.5 5.1 3.9 6.2z" fill="#2BB673"/></svg>
+      Edge
+    </button>
+    <button class="tab" role="tab" id="tab-kiwi" aria-controls="p-kiwi" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7CB342"/><circle cx="12" cy="12" r="6" fill="#C5E1A5"/><g fill="#33691E"><circle cx="12" cy="8.4" r=".9"/><circle cx="15.2" cy="11" r=".9"/><circle cx="14.1" cy="14.8" r=".9"/><circle cx="9.9" cy="14.8" r=".9"/><circle cx="8.8" cy="11" r=".9"/></g></svg>
+      Kiwi<span class="long">&nbsp;للموبايل</span>
+    </button>
+  </div>
 
-        </a>
+  <section class="panel" id="p-chrome" role="tabpanel" aria-labelledby="tab-chrome">
+    <ol class="steps" data-browser="chrome"></ol>
+  </section>
+  <section class="panel" id="p-edge" role="tabpanel" aria-labelledby="tab-edge" hidden>
+    <ol class="steps" data-browser="edge"></ol>
+  </section>
+  <section class="panel" id="p-kiwi" role="tabpanel" aria-labelledby="tab-kiwi" hidden>
+    <ol class="steps" data-browser="kiwi"></ol>
+  </section>
 
-        <span class="kiwi-note">لو متصفح Kiwi مش موجود على موبايلك، نزّله الأول.</span>
+  <aside class="notes" aria-labelledby="notes-title">
+    <h4 id="notes-title">قبل ما تبدأ</h4>
+    <ul>
+      <li>على الكمبيوتر: <b>ما تمسحش ولا تنقلش</b> فولدر فريد بعد التثبيت، المتصفح بيشغّل الأداة منه.</li>
+      <li>عند نزول إصدار جديد: فك الضغط فوق نفس الفولدر، ثم اضغط زر التحديث ↻ على كارت فريد في صفحة الإضافات.</li>
+      <li>لو ظهرت رسالة خطأ أو احتجت مساعدة، كلّمنا على واتساب وابعت صورة للشاشة.</li>
+    </ul>
+  </aside>
 
-    </div>
+</main>
 
-</section>
-
-
-<h2 class="install-title">
-    <span>⚙</span> طريقة الاستخدام
-</h2>
-
-
-<section class="steps">
-
-    <div class="step edge-step">
-
-        <div class="step-number">1</div>
-
-        <h3>تثبيت فريد على Microsoft Edge</h3>
-
-        <p>
-            اضغط على زر «تثبيت الآن».
-            ستفتح صفحة فريد في متجر Microsoft Edge الرسمي،
-            ثم اختر الحصول على الإضافة.
-        </p>
-
-    </div>
-
-
-    <div class="step chrome-step">
-
-        <div class="step-number">2</div>
-
-        <h3>تثبيت فريد على Chrome</h3>
-
-        <p>
-            حمّل ملف فريد وفك الضغط،
-            ثم افتح صفحة الإضافات في Chrome،
-            فعّل وضع المطور واختر «تحميل إضافة مفككة».
-        </p>
-
-    </div>
-
-
-    <div class="step kiwi-step">
-
-        <div class="step-number">3</div>
-
-        <h3>تثبيت فريد على Kiwi</h3>
-
-        <p>
-            ثبّت متصفح Kiwi على هاتفك
-            (<a href="https://kiwi-browser.en.uptodown.com/android/download" target="_blank" rel="noopener" style="color:#7e22ce;font-weight:800;">رابط التحميل</a>)،
-            ثم حمّل ملف فريد وفك الضغط،
-            وافتح Kiwi وثبّت فريد من صفحة الإضافات.
-        </p>
-
-    </div>
-
-</section>
-
-</div>
-
-
-<footer class="footer">
-
-<div class="footer-wrap">
-
-    <div class="support">
-
-    <strong>💬 للدعم والمساعدة</strong>
-
+<footer>
+  <div class="wrap foot">
     <div>
-        تواصل معنا عبر واتساب
+      <div class="brand-mini">فريد</div>
+      <p>جميع الحقوق محفوظة © 2026 — أداة ذكية تختصر وقت العمل</p>
     </div>
-
-    <a class="whatsapp"
-       href="https://wa.me/fared13"
-       target="_blank"
-       style="text-decoration:none;display:inline-block;">
-
-        @fared13
-
+    <a class="wa" href="https://wa.me/fared13" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#25D366"/><path d="M11.6 9.6c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5s-1.4 1.3-1.4 3.2 1.4 3.7 1.6 4c.2.2 2.7 4.3 6.7 5.9 3.3 1.3 4 1 4.7 1s2.3-.9 2.6-1.9.3-1.7.2-1.9c-.1-.2-.3-.3-.7-.5l-2.3-1.1c-.3-.1-.6-.2-.8.2l-1.1 1.3c-.2.2-.4.3-.8.1a8.6 8.6 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1.1-2.6z" fill="#fff"/></svg>
+      <div><span>الدعم والمساعدة على واتساب</span><b>@fared13</b></div>
     </a>
-
-</div>
-
-
-    <div class="features">
-
-        <div class="feature">
-            <div class="f-icon">🛡️</div>
-            <span>آمن وموثوق</span>
-        </div>
-
-        <div class="feature">
-            <div class="f-icon">🚀</div>
-            <span>سريع وفعال</span>
-        </div>
-
-        <div class="feature">
-            <div class="f-icon">📊</div>
-            <span>دعم متواصل</span>
-        </div>
-
-    </div>
-
-
-    <div class="brand">
-
-        <div class="mini-logo">
-            فريد
-        </div>
-
-        <small>
-            جميع الحقوق محفوظة © 2026
-            <br>
-            أداة ذكية تختصر وقت العمل
-        </small>
-
-    </div>
-
-</div>
-
+  </div>
 </footer>
 
+<script>
+// ===== رسوم توضيحية لشاشات المتصفح (SVG) =====
+const C = { ink:"#14213D", soft:"#6B7690", line:"#DCE5E3", hi:"#F2B705", teal:"#4F46E5", red:"#E05A47", blue:"#1A73E8" };
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+// إطار نافذة متصفح للكمبيوتر
+function desktop(addr, body, opt = {}) {
+  const tint = opt.tint || "#EEF2F7";
+  return `<svg viewBox="0 0 560 320" role="img" aria-label="${esc(opt.label || "")}" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="560" height="320" fill="#F8FAFA"/>
+    <rect x="14" y="14" width="532" height="292" rx="12" fill="#fff" stroke="${C.line}"/>
+    <path d="M14 26a12 12 0 0 1 12-12h508a12 12 0 0 1 12 12v30H14z" fill="${tint}"/>
+    <circle cx="34" cy="35" r="5" fill="#FF5F57"/><circle cx="51" cy="35" r="5" fill="#FEBC2E"/><circle cx="68" cy="35" r="5" fill="#28C840"/>
+    <rect x="92" y="23" width="${opt.addrW || 300}" height="24" rx="12" fill="#fff" stroke="${opt.addrHi ? C.hi : C.line}" stroke-width="${opt.addrHi ? 3 : 1}"/>
+    <text x="108" y="40" font-size="13" fill="${C.ink}">${esc(addr)}</text>
+    ${opt.puzzle ? `<g transform="translate(486 24)"><rect width="24" height="22" rx="6" fill="${opt.puzzle === "hi" ? "#FFF4CC" : "transparent"}" stroke="${opt.puzzle === "hi" ? C.hi : "none"}" stroke-width="2"/><path d="M8 6h3a2 2 0 1 1 4 0h3v4a2 2 0 1 0 0 4v4H8v-3a2 2 0 1 1 0-4z" fill="none" stroke="${C.soft}" stroke-width="1.6"/></g>` : ""}
+    ${body}
+  </svg>`;
+}
+const toggle = (x, y, on, hi) => `${hi ? `<rect x="${x - 6}" y="${y - 6}" width="52" height="32" rx="16" fill="none" stroke="${C.hi}" stroke-width="3"/>` : ""}<rect x="${x}" y="${y}" width="40" height="20" rx="10" fill="${on ? C.blue : "#C7CCD6"}"/><circle cx="${on ? x + 30 : x + 10}" cy="${y + 10}" r="8" fill="#fff"/>`;
+const btn = (x, y, w, label, hi, filled) => `${hi ? `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="38" rx="10" fill="none" stroke="${C.hi}" stroke-width="3"/>` : ""}<rect x="${x}" y="${y}" width="${w}" height="28" rx="7" fill="${filled ? C.blue : "#fff"}" stroke="${filled ? C.blue : "#AFC0DB"}"/><text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-size="13" font-weight="600" fill="${filled ? "#fff" : C.blue}">${esc(label)}</text>`;
+const cursor = (x, y) => `<path d="M${x} ${y}l0 22 6-6 4 9 4-2-4-9 8 0z" fill="${C.ink}" stroke="#fff" stroke-width="1.5"/>`;
+const extCard = (x, y, on) => `<rect x="${x}" y="${y}" width="230" height="96" rx="10" fill="#fff" stroke="${C.line}"/>
+  <rect x="${x + 14}" y="${y + 14}" width="36" height="36" rx="8" fill="${C.teal}"/><text x="${x + 32}" y="${y + 38}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Tahoma">ف</text>
+  <text x="${x + 62}" y="${y + 30}" font-size="14" font-weight="700" fill="${C.ink}">Freid — فريد</text>
+  <text x="${x + 62}" y="${y + 48}" font-size="11.5" fill="${C.soft}">177.40</text>
+  <text x="${x + 14}" y="${y + 80}" font-size="12" fill="${C.blue}">Details   Remove</text>${toggle(x + 176, y + 66, on)}`;
+// شاشة ملفات ويندوز (فك الضغط)
+function unzipShot() {
+  return `<svg viewBox="0 0 560 320" role="img" aria-label="فك ضغط ملف فريد" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="560" height="320" fill="#F8FAFA"/>
+    <rect x="14" y="14" width="532" height="292" rx="12" fill="#fff" stroke="${C.line}"/>
+    <rect x="14" y="14" width="532" height="38" rx="12" fill="#F3F5F9"/><text x="32" y="38" font-size="13" fill="${C.soft}">Downloads</text>
+    <g transform="translate(48 82)"><rect width="60" height="70" rx="6" fill="#FBD46D"/><rect x="18" y="0" width="10" height="70" fill="#E3A62C"/><text x="30" y="96" text-anchor="middle" font-size="12.5" fill="${C.ink}">Freid_PC.zip</text></g>
+    <g transform="translate(150 70)"><rect width="190" height="112" rx="8" fill="#fff" stroke="#C9D3DE"/><rect x="6" y="8" width="178" height="26" rx="5" fill="#FFF4CC" stroke="${C.hi}" stroke-width="2"/><text x="16" y="26" font-size="13" font-weight="700" fill="${C.ink}">Extract All...</text><text x="16" y="58" font-size="13" fill="${C.soft}">Open with</text><text x="16" y="84" font-size="13" fill="${C.soft}">Copy</text></g>
+    ${cursor(300, 92)}
+    <path d="M370 140h50" stroke="${C.teal}" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)"/>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="${C.teal}"/></marker></defs>
+    <g transform="translate(436 96)"><path d="M0 10a6 6 0 0 1 6-6h22l8 8h34a6 6 0 0 1 6 6v44a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#FBD46D"/><text x="38" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="${C.ink}">Freid_PC</text></g>
+    <text x="280" y="262" text-anchor="middle" font-size="13" fill="${C.soft}">ستجد فولدر جديد باسم فريد — هو اللي هتختاره بعد شوية</text>
+  </svg>`;
+}
+// شاشة موبايل
+function phone(body, opt = {}) {
+  return `<svg class="phone-svg" viewBox="150 0 260 320" role="img" aria-label="${esc(opt.label || "")}" xmlns="http://www.w3.org/2000/svg" direction="ltr" font-family="Roboto, Segoe UI, Arial, sans-serif">
+    <rect x="150" width="260" height="320" fill="#F8FAFA"/>
+    <rect x="190" y="8" width="180" height="304" rx="24" fill="${C.ink}"/>
+    <rect x="198" y="16" width="164" height="288" rx="18" fill="#fff"/>
+    <rect x="198" y="16" width="164" height="46" rx="18" fill="#F1F3F4"/><rect x="198" y="40" width="164" height="22" fill="#F1F3F4"/>
+    <rect x="206" y="28" width="${opt.menu ? 124 : 148}" height="24" rx="12" fill="#fff" stroke="${opt.addrHi ? C.hi : "#DADCE0"}" stroke-width="${opt.addrHi ? 3 : 1}"/>
+    <text x="216" y="44" font-size="10.5" fill="${C.ink}">${esc(opt.addr || "")}</text>
+    ${opt.menu ? `<g transform="translate(336 28)"><rect width="20" height="24" rx="6" fill="${opt.menu === "hi" ? "#FFF4CC" : "transparent"}" stroke="${opt.menu === "hi" ? C.hi : "none"}" stroke-width="2"/><circle cx="10" cy="6" r="2" fill="${C.ink}"/><circle cx="10" cy="12" r="2" fill="${C.ink}"/><circle cx="10" cy="18" r="2" fill="${C.ink}"/></g>` : ""}
+    ${body}
+    ${opt.side ? `<text x="430" y="150" font-size="13" fill="${C.soft}" font-family="IBM Plex Sans Arabic, Tahoma">${opt.side}</text>` : ""}
+  </svg>`;
+}
+const tap = (x, y) => `<circle cx="${x}" cy="${y}" r="16" fill="${C.hi}" opacity=".35"/><circle cx="${x}" cy="${y}" r="7" fill="${C.hi}"/>`;
+
+const STEPS = {
+  chrome: [
+    { t: "فك ضغط الملف", p: "بعد التحميل، اضغط بالزر اليمين على <span class='k'>Freid_PC.zip</span> واختر <span class='k'>Extract All</span> (استخراج الكل). هيظهر فولدر فريد جنب الملف.", s: unzipShot },
+    { t: "افتح صفحة الإضافات", p: "اكتب في شريط العنوان <span class='k'>chrome://extensions</span> واضغط Enter. أو من زر قطعة البازل ثم «إدارة الإضافات».", s: () => desktop("chrome://extensions", `<text x="40" y="96" font-size="20" font-weight="700" fill="${C.ink}">Extensions</text><rect x="40" y="116" width="480" height="1" fill="${C.line}"/>${extCard(40, 134, true)}<rect x="290" y="134" width="230" height="96" rx="10" fill="#F3F5F9"/>`, { addrHi: true, puzzle: "hi", label: "شريط العنوان وفيه chrome://extensions" }) },
+    { t: "فعّل «وضع المطوّر»", p: "في أعلى الصفحة هتلاقي مفتاح <span class='k'>Developer mode</span> (وضع مطوّر البرامج). دوس عليه لحد ما يبقى أزرق.", s: () => desktop("chrome://extensions", `<text x="40" y="96" font-size="20" font-weight="700" fill="${C.ink}">Extensions</text><text x="378" y="96" font-size="13" fill="${C.ink}">Developer mode</text>${toggle(486, 82, true, true)}${cursor(506, 98)}<rect x="40" y="116" width="480" height="1" fill="${C.line}"/>${extCard(40, 160, true)}`, { label: "مفتاح وضع المطور مفعّل" }) },
+    { t: "اختر «تحميل إضافة غير مُجمّعة»", p: "هيظهر شريط أزرار جديد. اضغط <span class='k'>Load unpacked</span> واختر <b>فولدر فريد</b> نفسه (اللي فكيت ضغطه) ثم «تحديد مجلد».", s: () => desktop("chrome://extensions", `<text x="40" y="96" font-size="20" font-weight="700" fill="${C.ink}">Extensions</text><text x="378" y="96" font-size="13" fill="${C.ink}">Developer mode</text>${toggle(486, 82, true)}${btn(40, 124, 124, "Load unpacked", true)}${btn(178, 124, 124, "Pack extension")}${btn(316, 124, 70, "Update")}${cursor(140, 142)}<rect x="40" y="168" width="480" height="1" fill="${C.line}"/><g transform="translate(300 178)"><rect width="210" height="110" rx="8" fill="#fff" stroke="#C9D3DE"/><text x="12" y="22" font-size="12" fill="${C.soft}">Select the extension directory</text><path d="M14 40a4 4 0 0 1 4-4h14l5 5h22a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#FBD46D"/><text x="74" y="58" font-size="12.5" font-weight="700" fill="${C.ink}">Freid_PC</text>${btn(110, 78, 90, "Select Folder", true, true)}</g>`, { label: "زر Load unpacked واختيار فولدر فريد" }) },
+    { t: "ثبّت فريد جنب شريط العنوان", p: "اضغط قطعة البازل 🧩، ثم الدبوس 📌 جنب «فريد» علشان يفضل ظاهر دايمًا. افتح موقع بيانات التلاميذ وابدأ.", s: () => desktop("student.emis.gov.eg", `<g transform="translate(300 62)"><rect width="230" height="150" rx="10" fill="#fff" stroke="#C9D3DE" filter="drop-shadow(0 6px 10px rgba(20,33,61,.15))"/><text x="16" y="28" font-size="13" font-weight="700" fill="${C.ink}">Extensions</text><rect x="16" y="46" width="28" height="28" rx="7" fill="${C.teal}"/><text x="30" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Tahoma">ف</text><text x="54" y="65" font-size="13.5" fill="${C.ink}">Freid — فريد</text><g transform="translate(190 46)"><rect width="28" height="28" rx="7" fill="#FFF4CC" stroke="${C.hi}" stroke-width="2"/><path d="M14 7l5 5-3 1-2 4-4-4-4 4m6-4 4-4 1-3z" fill="${C.blue}"/></g>${cursor(208, 64)}<text x="16" y="112" font-size="12" fill="${C.soft}">Manage extensions</text></g>`, { puzzle: "hi", label: "تثبيت فريد بالدبوس" }) }
+  ],
+  edge: [
+    { t: "فك ضغط الملف", p: "نفس ملف الكمبيوتر. اضغط بالزر اليمين على <span class='k'>Freid_PC.zip</span> واختر <span class='k'>Extract All</span>.", s: unzipShot },
+    { t: "افتح صفحة الإضافات", p: "اكتب في شريط العنوان <span class='k'>edge://extensions</span> واضغط Enter.", s: () => desktop("edge://extensions", `<rect x="14" y="56" width="140" height="250" fill="#F7F9FB"/><text x="30" y="92" font-size="16" font-weight="700" fill="${C.ink}">Extensions</text><text x="30" y="124" font-size="12.5" fill="${C.soft}">Installed</text><text x="30" y="150" font-size="12.5" fill="${C.soft}">Keyboard shortcuts</text>${extCard(178, 90, true)}`, { addrHi: true, tint: "#E9F0FA", puzzle: true, label: "شريط العنوان وفيه edge://extensions" }) },
+    { t: "فعّل «وضع المطوّر»", p: "في Edge المفتاح موجود في <b>القائمة الجانبية تحت</b> باسم <span class='k'>Developer mode</span>. فعّله.", s: () => desktop("edge://extensions", `<rect x="14" y="56" width="160" height="250" fill="#F7F9FB"/><text x="30" y="92" font-size="16" font-weight="700" fill="${C.ink}">Extensions</text><text x="30" y="124" font-size="12.5" fill="${C.soft}">Installed</text><text x="30" y="246" font-size="12.5" fill="${C.ink}">Developer mode</text>${toggle(122, 260, true, true)}${cursor(146, 274)}${extCard(196, 90, true)}`, { tint: "#E9F0FA", label: "مفتاح وضع المطور في القائمة الجانبية" }) },
+    { t: "اختر «تحميل حزمة غير مضغوطة»", p: "اضغط <span class='k'>Load unpacked</span> أعلى الصفحة، واختر <b>فولدر فريد</b> اللي فكيت ضغطه.", s: () => desktop("edge://extensions", `<rect x="14" y="56" width="160" height="250" fill="#F7F9FB"/><text x="30" y="92" font-size="16" font-weight="700" fill="${C.ink}">Extensions</text><text x="30" y="246" font-size="12.5" fill="${C.ink}">Developer mode</text>${toggle(122, 260, true)}${btn(196, 78, 124, "Load unpacked", true)}${btn(332, 78, 110, "Pack extension")}${cursor(296, 96)}<g transform="translate(300 130)"><rect width="210" height="110" rx="8" fill="#fff" stroke="#C9D3DE"/><text x="12" y="22" font-size="12" fill="${C.soft}">Select the extension directory</text><path d="M14 40a4 4 0 0 1 4-4h14l5 5h22a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#FBD46D"/><text x="74" y="58" font-size="12.5" font-weight="700" fill="${C.ink}">Freid_PC</text>${btn(110, 78, 90, "Select Folder", true, true)}</g>`, { tint: "#E9F0FA", label: "زر Load unpacked في Edge" }) },
+    { t: "اظهار فريد في شريط الأدوات", p: "اضغط قطعة البازل 🧩 ثم أيقونة العين 👁 جنب «فريد» علشان تظهر دايمًا. لو Edge سألك عن إضافات المطوّر، اختر الاحتفاظ بها.", s: () => desktop("student.emis.gov.eg", `<g transform="translate(300 62)"><rect width="230" height="150" rx="10" fill="#fff" stroke="#C9D3DE" filter="drop-shadow(0 6px 10px rgba(20,33,61,.15))"/><text x="16" y="28" font-size="13" font-weight="700" fill="${C.ink}">Extensions</text><rect x="16" y="46" width="28" height="28" rx="7" fill="${C.teal}"/><text x="30" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Tahoma">ف</text><text x="54" y="65" font-size="13.5" fill="${C.ink}">Freid — فريد</text><g transform="translate(190 46)"><rect width="28" height="28" rx="7" fill="#FFF4CC" stroke="${C.hi}" stroke-width="2"/><path d="M5 14s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="${C.blue}" stroke-width="1.8"/><circle cx="14" cy="14" r="2.6" fill="${C.blue}"/></g>${cursor(208, 64)}</g>`, { tint: "#E9F0FA", puzzle: "hi", label: "إظهار فريد في شريط أدوات Edge" }) }
+  ],
+  kiwi: [
+    { t: "ثبّت متصفح Kiwi", p: "لو Kiwi مش موجود على موبايلك، نزّله من <a href='https://kiwi-browser.en.uptodown.com/android/download' target='_blank' rel='noopener'>رابط التحميل</a> وثبّته. وحمّل كمان ملف <span class='k'>Freid_KIWI.zip</span> من الزر الأخضر فوق، <b>من غير ما تفك ضغطه</b>.", s: () => phone(`<circle cx="280" cy="140" r="38" fill="#7CB342"/><circle cx="280" cy="140" r="23" fill="#C5E1A5"/><g fill="#33691E"><circle cx="280" cy="126" r="3"/><circle cx="292" cy="136" r="3"/><circle cx="288" cy="151" r="3"/><circle cx="272" cy="151" r="3"/><circle cx="268" cy="136" r="3"/></g><text x="280" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="${C.ink}">Kiwi Browser</text><rect x="226" y="222" width="108" height="32" rx="16" fill="${C.teal}"/><text x="280" y="243" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Install</text>${tap(312, 238)}`, { addr: "", label: "تثبيت متصفح Kiwi" }) },
+    { t: "افتح قائمة الإضافات", p: "في Kiwi اضغط النقط الثلاث ⋮ أعلى الشاشة، ثم اختر <span class='k'>Extensions</span> (الإضافات).", s: () => phone(`<g transform="translate(232 58)"><rect width="126" height="196" rx="8" fill="#fff" stroke="#DADCE0" filter="drop-shadow(0 6px 10px rgba(20,33,61,.18))"/><text x="14" y="30" font-size="12" fill="${C.ink}">New tab</text><text x="14" y="58" font-size="12" fill="${C.ink}">Bookmarks</text><text x="14" y="86" font-size="12" fill="${C.ink}">Downloads</text><rect x="4" y="100" width="118" height="30" rx="6" fill="#FFF4CC" stroke="${C.hi}" stroke-width="2"/><text x="14" y="120" font-size="12.5" font-weight="700" fill="${C.ink}">Extensions</text><text x="14" y="152" font-size="12" fill="${C.ink}">Settings</text></g>${tap(330, 116)}`, { addr: "student.emis.gov.eg", menu: "hi", label: "قائمة Kiwi واختيار Extensions" }) },
+    { t: "فعّل وضع المطوّر", p: "في صفحة الإضافات فعّل مفتاح <span class='k'>Developer mode</span> أعلى الشاشة.", s: () => phone(`<text x="210" y="88" font-size="14" font-weight="700" fill="${C.ink}">Extensions</text><text x="210" y="118" font-size="11" fill="${C.ink}">Developer mode</text>${toggle(306, 104, true, true)}${tap(336, 114)}<rect x="210" y="140" width="140" height="1" fill="${C.line}"/><rect x="210" y="152" width="140" height="58" rx="8" fill="#F3F5F9"/>`, { addr: "chrome://extensions", label: "تفعيل وضع المطور في Kiwi" }) },
+    { t: "اختر ملف فريد", p: "اضغط زر <span class='k'>+(from .zip/.crx/.user.js)</span> واختر ملف <span class='k'>Freid_KIWI.zip</span> من التنزيلات، ثم وافق على التثبيت.", s: () => phone(`<text x="210" y="88" font-size="14" font-weight="700" fill="${C.ink}">Extensions</text><text x="210" y="118" font-size="11" fill="${C.ink}">Developer mode</text>${toggle(306, 104, true)}<rect x="206" y="134" width="148" height="30" rx="7" fill="#FFF4CC" stroke="${C.hi}" stroke-width="2"/><text x="214" y="153" font-size="10.5" font-weight="700" fill="${C.blue}">+ (from .zip/.crx/.user.js)</text>${tap(330, 149)}<g transform="translate(210 178)"><rect width="140" height="70" rx="8" fill="#fff" stroke="#DADCE0"/><rect x="10" y="12" width="24" height="28" rx="3" fill="#FBD46D"/><text x="42" y="31" font-size="11" font-weight="700" fill="${C.ink}">Freid_KIWI.zip</text><text x="42" y="54" font-size="10" fill="${C.soft}">Downloads</text></g>`, { addr: "chrome://extensions", label: "اختيار ملف Freid_KIWI.zip" }) },
+    { t: "افتح موقع الوزارة واستخدم فريد", p: "افتح <span class='k'>student.emis.gov.eg</span>، ثم اضغط ⋮ وانزل لآخر القائمة هتلاقي «فريد». سجّل الدخول بالحساب اللي اتفعّل لك.", s: () => phone(`<g transform="translate(232 58)"><rect width="126" height="196" rx="8" fill="#fff" stroke="#DADCE0" filter="drop-shadow(0 6px 10px rgba(20,33,61,.18))"/><text x="14" y="30" font-size="12" fill="${C.ink}">Downloads</text><text x="14" y="58" font-size="12" fill="${C.ink}">Extensions</text><text x="14" y="86" font-size="12" fill="${C.ink}">Settings</text><rect x="10" y="102" width="106" height="1" fill="${C.line}"/><rect x="4" y="114" width="118" height="34" rx="6" fill="#FFF4CC" stroke="${C.hi}" stroke-width="2"/><rect x="12" y="120" width="22" height="22" rx="6" fill="${C.teal}"/><text x="23" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Tahoma">ف</text><text x="42" y="136" font-size="12.5" font-weight="700" fill="${C.ink}">Freid — فريد</text></g>${tap(320, 189)}`, { addr: "student.emis.gov.eg", menu: true, addrHi: true, label: "فتح فريد من قائمة Kiwi" }) }
+  ]
+};
+
+document.querySelectorAll(".steps").forEach((ol) => {
+  ol.innerHTML = STEPS[ol.dataset.browser].map((st) => `
+    <li class="step">
+      <div class="step-text"><h4>${st.t}</h4><p>${st.p}</p></div>
+      <figure class="shot" style="margin:0">${st.s()}</figure>
+    </li>`).join("");
+});
+
+// ===== أرقام الإصدارات من الإعداد في أعلى الملف =====
+document.querySelectorAll("[data-version]").forEach((el) => {
+  const v = (window.FREID_VERSIONS || {})[el.dataset.version];
+  if (v) { el.textContent = v; el.closest(".stamp")?.setAttribute("aria-label", el.previousElementSibling.textContent + " " + v); }
+});
+
+// ===== التبويبات =====
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function select(tab, focus) {
+  tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) tab.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => select(t));
+  t.addEventListener("keydown", (e) => {
+    const dir = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0; // RTL
+    if (dir) { e.preventDefault(); select(tabs[(i + dir + tabs.length) % tabs.length], true); }
+  });
+});
+// افتح تبويب Kiwi تلقائيًا على الموبايل
+if (/Android/i.test(navigator.userAgent)) select(document.getElementById("tab-kiwi"));
+</script>
 </body>
 </html>
